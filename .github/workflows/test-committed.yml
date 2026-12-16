@@ -21,7 +21,7 @@ jobs:
         uses: subosito/flutter-action@v2
 
       - name: Activate serverpod command
-        run: dart pub global activate serverpod_cli
+        run: dart pub global activate serverpod_cli 4.2.0
 
       - uses: ./ # Directly use the action
         with:

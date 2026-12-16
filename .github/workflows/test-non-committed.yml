@@ -16,7 +16,7 @@ permissions:
 
 env:
   # Change these values according to your project
-  PROJECT_ID: test-action-non-committed-proj
+  PROJECT_ID: test-gh-action-non-committed-prj
   SERVER_DIR: ./test/non_committed/non_committed_server
   CLOUD_TOKEN: ${{ secrets.MY_SERVERPOD_CLOUD_ACCESS_TOKEN }}
 
@@ -33,7 +33,7 @@ jobs:
         working-directory: ${{ env.SERVER_DIR }}
         run: |
           dart pub get
-          dart pub global activate serverpod_cli 3.1.1
+          dart pub global activate serverpod_cli 4.2.0
           serverpod generate
 
       - uses: ./ # Directly use the action
