@@ -30,10 +30,12 @@ jobs:
       - name: Setup Flutter SDK
         uses: subosito/flutter-action@v2
 
-      - name: Activate serverpod command
-        run: dart pub global activate serverpod_cli
+      - name: Install Serverpod CLI
+        run: |
+          dart install serverpod_cli
+          echo "${XDG_STATE_HOME:-$HOME/.local/state}/Dart/install/bin" >> "$GITHUB_PATH"
 
-      - uses: serverpod/serverpod-cloud-deploy@v1
+      - uses: serverpod/serverpod_cloud_deploy@v1
         with:
           token: ${{ secrets.MY_SERVERPOD_CLOUD_ACCESS_TOKEN }}
 ```
@@ -103,11 +105,15 @@ jobs:
       - name: Setup Flutter SDK
         uses: subosito/flutter-action@v2
 
+      - name: Install Serverpod CLI
+        run: |
+          dart install serverpod_cli
+          echo "${XDG_STATE_HOME:-$HOME/.local/state}/Dart/install/bin" >> "$GITHUB_PATH"
+
       - name: Run serverpod generate
         working-directory: ${{ env.SERVER_DIR }}
         run: |
           dart pub get
-          dart pub global activate serverpod_cli
           serverpod generate
 
       - uses: serverpod/serverpod_cloud_deploy@v1

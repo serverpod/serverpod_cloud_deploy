@@ -5,11 +5,16 @@
 # - Deploy: `scloud deploy`
 # - Get Help: `scloud help`
 #
-# For full documentation, visit: https://docs.serverpod.cloud
+# For full documentation, visit: https://docs.serverpod.dev/cloud
 
 project:
-  projectId: "test-action-committed-project"
+  projectId: "test-gh-action-committed-project"
+  # Set dartSdk to pin the Dart SDK version.
+  # Without it, the version comes from .tool-versions or your pubspec constraints.
+  # See https://docs.serverpod.dev/cloud/reference/dart-sdk-versions
+  # dartSdk: "3.13"
   scripts:
     pre_deploy:
+      - "serverpod generate"
       - "serverpod run flutter_build"
     post_deploy: []

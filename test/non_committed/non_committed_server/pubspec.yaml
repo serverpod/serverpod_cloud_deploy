@@ -7,11 +7,11 @@ environment:
   sdk: '^3.8.0'
 
 dependencies:
-  serverpod: 3.1.1
+  serverpod: 4.2.0
 
 dev_dependencies:
   lints: '>=3.0.0 <7.0.0'
-  serverpod_test: 3.1.1
+  serverpod_test: 4.2.0
   test: ^1.25.5
 
 
@@ -20,9 +20,12 @@ serverpod:
     # Starts the server and applies migrations
     start: dart bin/main.dart --apply-migrations
 
-    # Build the Flutter web app and move it to the server's web directory
-    # 
+    # Build the Flutter web app and move it to the server's web directory.
+    #
     # Unfortunately, we can't use the `-o` flag directly because of an error
     # that happens on windows. Issue is tracked in the flutter
     # repository here: https://github.com/flutter/flutter/issues/157886
-    flutter_build: cd ../non_committed_flutter && flutter build web --base-href /app/ --wasm && rm -rf ../non_committed_server/web/app && mv build/web/ ../non_committed_server/web/app
+    flutter_build: >
+      cd ../non_committed_flutter && flutter build web --base-href /app/ --wasm &&
+      rm -rf ../non_committed_server/web/app && mkdir -p ../non_committed_server/web &&
+      mv build/web/ ../non_committed_server/web/app

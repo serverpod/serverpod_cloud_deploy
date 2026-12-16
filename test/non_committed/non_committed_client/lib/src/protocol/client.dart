@@ -10,51 +10,51 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:serverpod_client/serverpod_client.dart' as _i1;
-import 'dart:async' as _i2;
+import 'dart:async' as _ida;
+
+import 'package:http/http.dart' as _i85jenna;
 import 'package:non_committed_client/src/protocol/greetings/greeting.dart'
-    as _i3;
-import 'protocol.dart' as _i4;
+    as _i4obzdip;
+import 'package:serverpod_client/serverpod_client.dart' as _isc;
+
+import 'protocol.dart' as _il2as5qe;
 
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
-class EndpointGreeting extends _i1.EndpointRef {
-  EndpointGreeting(_i1.EndpointCaller caller) : super(caller);
+class EndpointGreeting extends _isc.EndpointRef {
+  EndpointGreeting(_isc.EndpointCaller caller) : super(caller);
 
   @override
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i2.Future<_i3.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i3.Greeting>(
+  _ida.Future<_i4obzdip.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i4obzdip.Greeting>(
         'greeting',
         'hello',
         {'name': name},
       );
 }
 
-class Client extends _i1.ServerpodClientShared {
+class Client extends _isc.ServerpodClientShared {
   Client(
     String host, {
     dynamic securityContext,
-    @Deprecated(
-      'Use authKeyProvider instead. This will be removed in future releases.',
-    )
-    super.authenticationKeyManager,
     Duration? streamingConnectionTimeout,
     Duration? connectionTimeout,
     Function(
-      _i1.MethodCallContext,
+      _isc.MethodCallContext,
       Object,
       StackTrace,
     )?
     onFailedCall,
-    Function(_i1.MethodCallContext)? onSucceededCall,
+    Function(_isc.MethodCallContext)? onSucceededCall,
     bool? disconnectStreamsOnLostInternetConnection,
+    _i85jenna.Client? httpClientOverride,
   }) : super(
          host,
-         _i4.Protocol(),
+         _il2as5qe.Protocol(),
          securityContext: securityContext,
          streamingConnectionTimeout: streamingConnectionTimeout,
          connectionTimeout: connectionTimeout,
@@ -62,15 +62,14 @@ class Client extends _i1.ServerpodClientShared {
          onSucceededCall: onSucceededCall,
          disconnectStreamsOnLostInternetConnection:
              disconnectStreamsOnLostInternetConnection,
-       ) {
-    greeting = EndpointGreeting(this);
-  }
+         httpClientOverride: httpClientOverride,
+       );
 
-  late final EndpointGreeting greeting;
-
-  @override
-  Map<String, _i1.EndpointRef> get endpointRefLookup => {'greeting': greeting};
+  late final EndpointGreeting greeting = EndpointGreeting(this);
 
   @override
-  Map<String, _i1.ModuleEndpointCaller> get moduleLookup => {};
+  Map<String, _isc.EndpointRef> get endpointRefLookup => {'greeting': greeting};
+
+  @override
+  Map<String, _isc.ModuleEndpointCaller> get moduleLookup => {};
 }
